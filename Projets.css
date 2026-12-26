@@ -1,0 +1,272 @@
+/* Thèmes : noir (par défaut) et blanc (classe "clair" ajoutée sur <html> par le JavaScript) */
+:root {
+    --fond: #000000;
+    --fond-carte: #111111;
+    --titre: #ffffff;
+    --texte: #e9e9ec;
+    --texte-doux: #9a9aa2;
+    --bordure: #333333;
+    --accent: #00b4ff;
+    --accent-sombre: #0077b6;
+    --sur-accent: #000000;
+}
+
+html.clair {
+    --fond: #ffffff;
+    --fond-carte: #f2f5f8;
+    --titre: #0b0f17;
+    --texte: #1a1d23;
+    --texte-doux: #5a6270;
+    --bordure: #d5dae1;
+    --accent: #0078b4;
+    --accent-sombre: #66c4ee;
+    --sur-accent: #ffffff;
+}
+
+/* Style général de la page */
+* {
+    box-sizing: border-box;
+}
+
+/* Pour que tous les changements de couleur du thème se fassent doucement */
+* {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Le contenu prend la place qui reste, comme ça le pied de page reste en bas */
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--titre);
+    text-decoration: none;
+}
+
+/* Menu du haut */
+header {
+    background-color: var(--fond);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.Menu_du_Haut {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-lien img {
+    height: 38px;
+}
+
+/* Un seul logo bleu, avec une version adaptée au fond noir et une au fond blanc */
+.logo-clair {
+    display: none;
+}
+
+html.clair .logo-clair {
+    display: inline-block;
+}
+
+html.clair .logo-sombre {
+    display: none;
+}
+
+#Menu_du_Haut {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+#Menu_du_Haut li {
+    margin-left: 30px;
+}
+
+#Menu_du_Haut a {
+    color: var(--texte-doux);
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+/* Quand on passe la souris sur un lien */
+#Menu_du_Haut a:hover {
+    color: var(--titre);
+    border-bottom: 2px solid var(--accent-sombre);
+}
+
+/* Le lien de la page où on est */
+#Menu_du_Haut a.actif {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Titre de la page */
+.page-entete {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px 20px 30px;
+}
+
+.page-entete h1 {
+    color: var(--titre);
+    font-size: 46px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.trait {
+    width: 60px;
+    height: 3px;
+    margin-top: 18px;
+    background-color: var(--accent);
+    transition: 0.3s;
+}
+
+.page-entete p {
+    max-width: 600px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: var(--texte-doux);
+}
+
+/* Contenu de la page */
+.contenu {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 30px 80px 30px;
+}
+
+/* Boutons */
+.bouton {
+    display: inline-block;
+    padding: 12px 28px;
+    font-weight: bold;
+    color: var(--sur-accent);
+    transition: 0.3s;
+}
+
+.bouton-or {
+    background-color: var(--accent);
+}
+
+.bouton:hover {
+    opacity: 0.8;
+}
+
+/* Pied de page */
+footer {
+    padding: 25px;
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    color: var(--texte-doux);
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Bouton pour changer de thème */
+#bouton-theme {
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#bouton-theme:hover {
+    background-color: var(--accent);
+    color: var(--sur-accent);
+}
+
+/* Page Projets */
+.projets {
+    display: flex;
+    justify-content: space-between;
+}
+
+.projet {
+    width: 32%;
+    padding: 25px;
+    background-color: var(--fond-carte);
+    border-top: 3px solid var(--accent-sombre);
+    transition: 0.3s;
+}
+
+.projet:hover {
+    border-top: 3px solid var(--accent);
+}
+
+.projet h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--texte);
+    font-size: 22px;
+}
+
+.projet p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--texte-doux);
+}
+
+.projet-lien {
+    color: var(--accent);
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.projet-lien:hover {
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Version téléphone et petite tablette */
+@media (max-width: 800px) {
+    .Menu_du_Haut {
+        flex-direction: column;
+    }
+
+    #Menu_du_Haut {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #Menu_du_Haut li {
+        margin: 5px 12px;
+    }
+
+    .page-entete h1 {
+        font-size: 34px;
+    }
+
+    .projets {
+        flex-direction: column;
+    }
+
+    .projet {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
